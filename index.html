@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- Viewport agar tata letak responsif di layar HP, tablet, maupun desktop -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Profile — Mustofa Group (5 Divisi Usaha)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Tipografi utama & warna latar dasar */
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Indikator visual saat mode edit aktif */
+    .edit-enabled [data-edit="true"]:hover,
+    .edit-enabled li:hover,
+    .edit-enabled td:hover,
+    .edit-enabled th:hover {
+      outline: 2px dashed #f59e0b;
+      outline-offset: 2px;
+      border-radius: 6px;
+      cursor: text;
+    }
+
+    /* Bingkai logo utama saat menggunakan gambar kustom */
+    .brand-logo-frame.has-custom-logo {
+      background-color: #ffffff !important;
+      border-color: rgba(245, 158, 11, 0.85) !important;
+    }
+    .brand-logo-frame.has-custom-logo img {
+      object-fit: cover !important;
+      padding: 0 !important;
+    }
+
+    /* Sembunyikan kontrol khusus admin bagi pengunjung umum */
+    body:not(.admin-unlocked) .admin-only-control {
+      display: none !important;
+    }
+
+    /* Aturan cetak halaman */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+      }
+      .no-print,
+      .admin-only-control {
+        display: none !important;
+      }
+      .print-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+      }
+      section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Bilah Navigasi Atas: Portal Pengunjung + Pemicu 3x Ketuk Admin -->
+  <header class="no-print sticky top-0 z-30 bg-slate-950/95 text-white border-b border-slate-800 backdrop-blur-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Ketuk/klik 3 kali pada logo MG untuk membuka form login admin -->
+        <button
+          id="secretAdminTrigger"
+          type="button"
+          onclick="registerSecretTap()"
+          title="Portal Mustofa Group (Ketuk 3x untuk Admin)"
+          class="brand-logo-frame w-12 h-12 rounded-full bg-amber-500 text-slate-950 font-black flex items-center justify-center text-sm shrink-0 cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-amber-400 overflow-hidden border-2 border-amber-400 shadow-md"
+        >
+          <img
+            id="brandLogoImg"
+            src="https://placehold.co/96x96/f59e0b/0f172a?text=MG"
+            onerror="this.onerror=null;this.src='https://placehold.co/96x96/f59e0b/0f172a?text=MG';"
+            alt="Logo Mustofa Group"
+            class="w-full h-full object-cover rounded-full"
+          />
+        </button>
+        <div class="min-w-0">
+          <p class="text-xs sm:text-sm font-black tracking-tight truncate">MUSTOFA GROUP • COMPANY PROFILE</p>
+          <p id="portalModeLabel" class="text-[11px] text-slate-400 truncate">Portal Pengunjung — CV. Mustofa Jaya Teknik (5 Divisi)</p>
+        </div>
+      </div>
+
+      <!-- Navigasi Antar Bagian -->
+      <nav aria-label="Navigasi Company Profile" class="flex items-center gap-1 overflow-x-auto max-w-full py-0.5 text-[11px] font-bold">
+        <a href="#tentang-kami" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap">Tentang Kami</a>
+        <a href="#layanan" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap">Layanan</a>
+        <a href="#sop-kerja" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap">SOP Kerja</a>
+        <a href="#keunggulan" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap">Keunggulan</a>
+        <a href="#mitra-industri" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap">Mitra Industri</a>
+        <a href="#kontak" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap">Kontak</a>
+      </nav>
+
+      <!-- Kontrol Admin & Cetak PDF -->
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="admin-only-control px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold cursor-pointer">
+          Upload Logo
+          <input id="brandLogoFileInput" type="file" accept="image/*,.ico,.svg" onchange="handleLogoFileUpload(event)" class="hidden" />
+        </label>
+        <span id="editStatusBadge" class="admin-only-control px-3 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700 text-[11px] font-bold">
+          Portal Admin: Aktif
+        </span>
+        <button type="button" onclick="saveProfileToServer(false)" class="admin-only-control px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold cursor-pointer shadow-sm">
+          Simpan ke Server
+        </button>
+        <button type="button" onclick="toggleEditMode()" class="admin-only-control px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">
+          Toggle Edit
+        </button>
+        <button type="button" onclick="resetProfileText()" class="admin-only-control px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold cursor-pointer">
+          Reset Awal
+        </button>
+        <button type="button" onclick="lockAdminPortal()" class="admin-only-control px-3 py-1.5 rounded-xl bg-rose-900 hover:bg-rose-800 text-rose-100 text-xs font-bold cursor-pointer">
+          Keluar Admin
+        </button>
+        <button type="button" onclick="window.print()" class="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black cursor-pointer shadow-sm">
+          Cetak / Simpan PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Modal Login Password Admin -->
+  <div id="adminLoginModal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs p-4 flex items-center justify-center">
+    <div class="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">Akses Terbatas</p>
+          <h2 class="text-base font-black text-slate-900">Masuk Portal Admin</h2>
+        </div>
+        <button type="button" onclick="closeAdminLoginModal()" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+          Tutup
+        </button>
+      </div>
+
+      <form onsubmit="submitAdminPassword(event)" class="space-y-3">
+        <div>
+          <label for="adminSecretPasswordInput" class="block text-xs font-bold text-slate-700 mb-1">Password Admin</label>
+          <input
+            id="adminSecretPasswordInput"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="Masukkan password admin"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs focus:outline-none focus:border-amber-500"
+          />
+        </div>
+        <p id="adminLoginFeedback" class="text-[11px] font-semibold text-rose-700 hidden"></p>
+        <button type="submit" class="w-full rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black py-2.5 text-xs cursor-pointer">
+          Buka Mode Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dokumen Utama Company Profile -->
+  <main id="profileSheet" class="print-sheet max-w-6xl mx-auto my-4 sm:my-7 bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+    <!-- Banner Sampul Perusahaan -->
+    <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white p-6 sm:p-8 border-b border-slate-800 space-y-5">
+      <div class="rounded-2xl border border-white/15 bg-slate-900/80 p-3 space-y-2.5">
+        <div class="w-full overflow-hidden rounded-xl bg-white flex items-center justify-center">
+          <img
+            id="bannerHeroImg"
+            src="https://placehold.co/1200x400/0f172a/f59e0b?text=CV.+MUSTOFA+JAYA+TEKNIK+%E2%80%A2+MUSTOFA+GROUP"
+            onerror="this.onerror=null;this.src='https://placehold.co/1200x400/0f172a/f59e0b?text=Banner+Sampul+Perusahaan';"
+            alt="Banner Sampul Utama Mustofa Group"
+            class="w-full h-auto object-contain block"
+          />
+        </div>
+        <div class="admin-only-control no-print flex flex-wrap items-center gap-2">
+          <label class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-extrabold cursor-pointer shrink-0">
+            Upload Banner Sampul
+            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'bannerHeroImg', 'bannerImgUrlInput', 'bannerImgStatus')" class="hidden" />
+          </label>
+          <input
+            id="bannerImgUrlInput"
+            type="text"
+            value="https://placehold.co/1200x400/0f172a/f59e0b?text=CV.+MUSTOFA+JAYA+TEKNIK+%E2%80%A2+MUSTOFA+GROUP"
+            placeholder="Tempel link gambar banner sampul (https://...) atau upload foto"
+            class="w-full sm:flex-1 min-w-0 rounded-xl border border-slate-700 bg-slate-950 text-white px-3 py-1.5 text-[11px]"
+          />
+          <button type="button" onclick="updateBannerImage()" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-extrabold cursor-pointer">
+            Terapkan Banner
+          </button>
+        </div>
+        <p id="bannerImgStatus" class="admin-only-control no-print text-[11px] text-amber-300 hidden"></p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+          <p class="text-lg sm:text-xl font-black text-amber-300" data-edit="true">13 Tahap</p>
+          <p class="text-[11px] text-slate-300" data-edit="true">SOP inspeksi, proses &amp; uji layak</p>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+          <p class="text-lg sm:text-xl font-black text-amber-300" data-edit="true">1 Pintu</p>
+          <p class="text-[11px] text-slate-300" data-edit="true">PO, Surat Jalan, Invoice &amp; Pajak</p>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+          <p class="text-lg sm:text-xl font-black text-amber-300" data-edit="true">Armada</p>
+          <p class="text-[11px] text-slate-300" data-edit="true">Ambil &amp; antar unit / material</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. TENTANG KAMI -->
+    <section id="tentang-kami" class="p-6 sm:p-8 border-b border-slate-200 grid grid-cols-1 lg:grid-cols-3 gap-6 text-xs sm:text-sm">
+      <div class="lg:col-span-2 space-y-4">
+        <div class="space-y-2">
+          <h2 class="text-lg sm:text-xl font-black text-slate-900" data-edit="true">Tentang Kami</h2>
+          <p class="text-slate-700 leading-relaxed" data-edit="true">
+            Kami memahami bahwa setiap bagian di perusahaan klien—mulai dari maintenance mesin produksi, purchasing bahan kimia, tim IT/jaringan, fasilitas gedung/pabrik, hingga perawatan perangkat elektronik—memiliki kebutuhan yang berbeda. Karena itu, layanan kami dipisahkan ke dalam <strong>5 divisi</strong> agar jelas, terukur, dan mudah diverifikasi oleh tim <em>procurement / vendor management</em>.
+          </p>
+        </div>
+
+        <!-- Foto Profil & Pengaturan Penyimpanan GitHub / Apps Script -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 space-y-3">
+          <div class="w-full overflow-hidden rounded-xl bg-white border border-slate-200 flex items-center justify-center">
+            <img
+              id="aboutHeroImg"
+              src="https://placehold.co/960x420/0f172a/f59e0b?text=Workshop+%26+Operasional+Mustofa+Group"
+              onerror="this.onerror=null;this.src='https://placehold.co/960x420/0f172a/f59e0b?text=Gambar+Profil+Perusahaan';"
+              alt="Foto Workshop dan Operasional Mustofa Group"
+              class="w-full h-auto max-h-[540px] object-contain block"
+            />
+          </div>
+
+          <div class="admin-only-control no-print flex flex-wrap items-center gap-2">
+            <label class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-extrabold cursor-pointer shrink-0">
+              Upload Foto Profil
+              <input type="file" accept="image/*" onchange="handleImageUpload(event, 'aboutHeroImg', 'aboutImgUrlInput', 'aboutImgStatus')" class="hidden" />
+            </label>
+            <input
+              id="aboutImgUrlInput"
+              type="text"
+              value="https://placehold.co/960x420/0f172a/f59e0b?text=Workshop+%26+Operasional+Mustofa+Group"
+              placeholder="Tempel link gambar (https://...) atau upload foto"
+              class="w-full sm:flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-[11px]"
+            />
+            <button type="button" onclick="updateAboutImage()" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-extrabold cursor-pointer">
+              Terapkan Gambar
+            </button>
+          </div>
+
+          <!-- URL Logo -->
+          <div class="admin-only-control no-print flex flex-col sm:flex-row sm:items-center gap-2 pt-2 border-t border-slate-200">
+            <label for="brandLogoUrlInput" class="text-[11px] font-bold text-slate-700 shrink-0">URL Logo:</label>
+            <input
+              id="brandLogoUrlInput"
+              type="text"
+              onchange="updateLogoFromUrl()"
+              placeholder="https://... (URL Logo Perusahaan)"
+              class="w-full sm:flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-[11px]"
+            />
+            <button type="button" onclick="updateLogoFromUrl()" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-bold cursor-pointer">
+              Terapkan Logo
+            </button>
+          </div>
+
+          <!-- Panel Koneksi Langsung ke Repository GitHub -->
+          <div class="admin-only-control no-print rounded-xl border border-slate-200 bg-white p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-[11px] font-black text-slate-900">Penyimpanan Langsung ke GitHub (assets/ &amp; data/profile.json)</p>
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">
+                <input id="preferDirectGitHubToggle" type="checkbox" checked class="rounded border-slate-300 text-amber-600 focus:ring-amber-500" />
+                Utamakan GitHub Langsung
+              </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="ghOwnerInput" type="text" placeholder="GitHub Owner (cvmustofaj-collab)" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-[11px]" />
+              <input id="ghRepoInput" type="text" placeholder="GitHub Repo (Company-Profile-mustofa-Group)" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-[11px]" />
+              <input id="ghBranchInput" type="text" placeholder="Branch (main)" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-[11px]" />
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+              <input id="ghTokenInput" type="password" placeholder="GitHub Personal Access Token (Contents: Read & Write)" class="w-full sm:flex-1 min-w-0 rounded-xl border border-slate-300 px-2.5 py-1.5 text-[11px]" />
+              <button type="button" onclick="saveDirectGitHubConfig()" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-[11px] font-extrabold cursor-pointer">
+                Simpan GitHub
+              </button>
+            </div>
+          </div>
+
+          <!-- Opsional Apps Script URL -->
+          <div class="admin-only-control no-print flex flex-col sm:flex-row sm:items-center gap-2 pt-2 border-t border-slate-200">
+            <label for="appsScriptWebAppUrl" class="text-[11px] font-bold text-slate-700 shrink-0">Apps Script URL (Opsional):</label>
+            <input
+              id="appsScriptWebAppUrl"
+              type="url"
+              onchange="saveAppsScriptUrl()"
+              placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+              class="w-full sm:flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-[11px]"
+            />
+            <button type="button" onclick="saveAppsScriptUrl()" class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold cursor-pointer">
+              Simpan Script URL
+            </button>
+          </div>
+
+          <p id="aboutImgStatus" class="admin-only-control no-print text-[11px] text-slate-500 hidden"></p>
+        </div>
+      </div>
+
+      <!-- Ringkasan Legalitas & Identitas -->
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-2.5 self-start">
+        <h3 class="text-xs font-black uppercase tracking-wider text-amber-800" data-edit="true">Identitas &amp; Legalitas</h3>
+        <p class="text-xs text-slate-700"><strong class="text-slate-900">Badan Usaha:</strong> <span data-edit="true">CV. Mustofa Jaya Teknik</span></p>
+        <p class="text-xs text-slate-700"><strong class="text-slate-900">Grup Divisi:</strong> <span data-edit="true">Mustofa Group (5 Divisi)</span></p>
+        <p class="text-xs text-slate-700"><strong class="text-slate-900">NPWP:</strong> <span data-edit="true">02.458.910.4-602.000</span></p>
+        <p class="text-xs text-slate-700"><strong class="text-slate-900">KPP:</strong> <span data-edit="true">KPP Pratama Mojokerto</span></p>
+        <p class="text-xs text-slate-700"><strong class="text-slate-900">NIB / Akta:</strong> <span data-edit="true">[Isi No. NIB &amp; Akta CV]</span></p>
+        <p class="text-xs text-slate-700"><strong class="text-slate-900">Direktur:</strong> <span data-edit="true">Mustofa Hadi</span></p>
+      </div>
+    </section>
+
+    <!-- 2. LAYANAN (5 DIVISI + TAMBAH MANUAL) -->
+    <section id="layanan" class="p-6 sm:p-8 border-b border-slate-200 space-y-6">
+      <div class="space-y-1">
+        <h2 class="text-lg sm:text-xl font-black text-slate-900" data-edit="true">Layanan 5 Divisi Usaha</h2>
+        <p class="text-xs sm:text-sm text-slate-600" data-edit="true">
+          Klik teks pada daftar layanan untuk mengedit langsung, atau gunakan formulir di bawah untuk menambah item layanan manual.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 text-xs">
+        <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/70 space-y-2.5">
+          <div class="w-full overflow-hidden rounded-xl bg-white border border-slate-200 flex items-center justify-center">
+            <img
+              id="divImg-mjt"
+              src="https://placehold.co/600x260/1e293b/fbbf24?text=Mustofa+Jaya+Teknik"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x260/1e293b/fbbf24?text=Divisi+Teknik';"
+              alt="Mustofa Jaya Teknik"
+              class="w-full h-auto object-contain block"
+            />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[10px] font-extrabold">DIVISI 01</span>
+            <label class="admin-only-control no-print px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-[10px] font-extrabold cursor-pointer">
+              Upload Foto
+              <input type="file" accept="image/*" onchange="handleImageUpload(event, 'divImg-mjt', null, null)" class="hidden" />
+            </label>
+          </div>
+          <h3 class="text-sm font-black text-slate-900" data-edit="true">Mustofa Jaya Teknik</h3>
+          <p class="font-bold text-amber-800 text-[11px]" data-edit="true">Rewinding &amp; Purifikasi Industri</p>
+          <ul id="div-mjt-list" class="list-disc pl-4 space-y-1 text-slate-700">
+            <li>Rewinding elektromotor 1 phase &amp; 3 phase</li>
+            <li>Purifikasi oli trafo &amp; oli pelumas industri</li>
+            <li>Perbaikan &amp; overhaul generator, alternator, trafo, welding &amp; submersible pump</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/70 space-y-2.5">
+          <div class="w-full overflow-hidden rounded-xl bg-white border border-slate-200 flex items-center justify-center">
+            <img
+              id="divImg-mkj"
+              src="https://placehold.co/600x260/0f172a/38bdf8?text=Mustofa+Kimia+Jaya"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x260/0f172a/38bdf8?text=Divisi+Kimia';"
+              alt="Mustofa Kimia Jaya"
+              class="w-full h-auto object-contain block"
+            />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[10px] font-extrabold">DIVISI 02</span>
+            <label class="admin-only-control no-print px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-[10px] font-extrabold cursor-pointer">
+              Upload Foto
+              <input type="file" accept="image/*" onchange="handleImageUpload(event, 'divImg-mkj', null, null)" class="hidden" />
+            </label>
+          </div>
+          <h3 class="text-sm font-black text-slate-900" data-edit="true">Mustofa Kimia Jaya</h3>
+          <p class="font-bold text-amber-800 text-[11px]" data-edit="true">Distributor Bahan Kimia</p>
+          <ul id="div-mkj-list" class="list-disc pl-4 space-y-1 text-slate-700">
+            <li>Distribusi bahan kimia industri &amp; proses produksi</li>
+            <li>Bahan kimia water treatment (boiler, cooling tower &amp; limbah)</li>
+            <li>Cleaning chemical &amp; penunjang perawatan fasilitas</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/70 space-y-2.5">
+          <div class="w-full overflow-hidden rounded-xl bg-white border border-slate-200 flex items-center justify-center">
+            <img
+              id="divImg-mtc"
+              src="https://placehold.co/600x260/172554/93c5fd?text=Mustofa+Technology"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x260/172554/93c5fd?text=Divisi+IT';"
+              alt="Mustofa Technology"
+              class="w-full h-auto object-contain block"
+            />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[10px] font-extrabold">DIVISI 03</span>
+            <label class="admin-only-control no-print px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-[10px] font-extrabold cursor-pointer">
+              Upload Foto
+              <input type="file" accept="image/*" onchange="handleImageUpload(event, 'divImg-mtc', null, null)" class="hidden" />
+            </label>
+          </div>
+          <h3 class="text-sm font-black text-slate-900" data-edit="true">Mustofa Technology</h3>
+          <p class="font-bold text-amber-800 text-[11px]" data-edit="true">Networking, Arus Lemah &amp; Laptop/PC</p>
+          <ul id="div-mtc-list" class="list-disc pl-4 space-y-1 text-slate-700">
+            <li>Instalasi jaringan LAN, Wi-Fi &amp; penataan kabel</li>
+            <li>Instalasi arus lemah (CCTV, access door, PABX &amp; intercom)</li>
+            <li>Install OS/software, perakitan &amp; perawatan laptop/PC kantor</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/70 space-y-2.5">
+          <div class="w-full overflow-hidden rounded-xl bg-white border border-slate-200 flex items-center justify-center">
+            <img
+              id="divImg-mbj"
+              src="https://placehold.co/600x260/1e293b/fcd34d?text=Mustofa+Bangun+Jaya"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x260/1e293b/fcd34d?text=Divisi+Konstruksi';"
+              alt="Mustofa Bangun Jaya"
+              class="w-full h-auto object-contain block"
+            />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[10px] font-extrabold">DIVISI 04</span>
+            <label class="admin-only-control no-print px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-[10px] font-extrabold cursor-pointer">
+              Upload Foto
+              <input type="file" accept="image/*" onchange="handleImageUpload(event, 'divImg-mbj', null, null)" class="hidden" />
+            </label>
+          </div>
+          <h3 class="text-sm font-black text-slate-900" data-edit="true">Mustofa Bangun Jaya</h3>
+          <p class="font-bold text-amber-800 text-[11px]" data-edit="true">Konstruksi Gedung, Pabrik &amp; Sekolah</p>
+          <ul id="div-mbj-list" class="list-disc pl-4 space-y-1 text-slate-700">
+            <li>Pembangunan &amp; renovasi bangunan gedung, kantor &amp; sekolah</li>
+            <li>Pekerjaan konstruksi &amp; perbaikan pabrik / gudang</li>
+            <li>Pekerjaan sipil, pondasi, lantai kerja, atap &amp; pengecatan</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/70 space-y-2.5">
+          <div class="w-full overflow-hidden rounded-xl bg-white border border-slate-200 flex items-center justify-center">
+            <img
+              id="divImg-mel"
+              src="https://placehold.co/600x260/0f172a/6ee7b7?text=Mustofa+Elektro"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x260/0f172a/6ee7b7?text=Divisi+Elektro';"
+              alt="Mustofa Elektro"
+              class="w-full h-auto object-contain block"
+            />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[10px] font-extrabold">DIVISI 05</span>
+            <label class="admin-only-control no-print px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-[10px] font-extrabold cursor-pointer">
+              Upload Foto
+              <input type="file" accept="image/*" onchange="handleImageUpload(event, 'divImg-mel', null, null)" class="hidden" />
+            </label>
+          </div>
+          <h3 class="text-sm font-black text-slate-900" data-edit="true">Mustofa Elektro</h3>
+          <p class="font-bold text-amber-800 text-[11px]" data-edit="true">Perbaikan AC, TV LED, Mesin Cuci &amp; Elektronik</p>
+          <ul id="div-mel-list" class="list-disc pl-4 space-y-1 text-slate-700">
+            <li>Perbaikan, cuci &amp; perawatan AC Split, Cassette &amp; Standing</li>
+            <li>Perbaikan TV LED / LCD</li>
+            <li>Perbaikan mesin cuci, kulkas &amp; peralatan elektronik lainnya</li>
+          </ul>
+        </div>
+
+        <!-- Form Manual Tambah Layanan -->
+        <form onsubmit="addManualService(event)" class="admin-only-control no-print rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <p class="text-xs font-black text-slate-900">+ Tambah Layanan Manual</p>
+            <div>
+              <label for="manualServiceDiv" class="block text-[11px] font-bold mb-1">Pilih Divisi</label>
+              <select id="manualServiceDiv" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold">
+                <option value="div-mjt-list">Mustofa Jaya Teknik</option>
+                <option value="div-mkj-list">Mustofa Kimia Jaya</option>
+                <option value="div-mtc-list">Mustofa Technology</option>
+                <option value="div-mbj-list">Mustofa Bangun Jaya</option>
+                <option value="div-mel-list">Mustofa Elektro</option>
+              </select>
+            </div>
+            <div>
+              <label for="manualServiceText" class="block text-[11px] font-bold mb-1">Uraian Layanan Baru</label>
+              <input id="manualServiceText" type="text" required placeholder="Contoh: Overhaul Trafo Distribusi 500 kVA" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+            </div>
+          </div>
+          <button type="submit" class="w-full rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-2 text-xs cursor-pointer">
+            Tambahkan ke Divisi
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. SOP KERJA -->
+    <section id="sop-kerja" class="p-6 sm:p-8 border-b border-slate-200 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-lg sm:text-xl font-black text-slate-900" data-edit="true">SOP Kerja &amp; Alur Pelaksanaan</h2>
+        <p class="text-xs sm:text-sm text-slate-600" data-edit="true">
+          Tahapan kerja terstandar agar setiap permintaan pelanggan berjalan transparan, aman, dan terdokumentasi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+          <span class="text-[11px] font-black text-amber-700">TAHAP 01</span>
+          <h3 class="text-sm font-black text-slate-900" data-edit="true">Survei &amp; Registrasi WO</h3>
+          <p class="text-slate-600 leading-relaxed" data-edit="true">Penerimaan permintaan/PO, pengecekan spesifikasi unit atau lokasi proyek, dan pencatatan Work Order.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+          <span class="text-[11px] font-black text-amber-700">TAHAP 02</span>
+          <h3 class="text-sm font-black text-slate-900" data-edit="true">Inspeksi &amp; Penawaran</h3>
+          <p class="text-slate-600 leading-relaxed" data-edit="true">Pemeriksaan teknis awal, pengukuran/analisa kebutuhan material, serta penyusunan estimasi biaya yang jelas.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+          <span class="text-[11px] font-black text-amber-700">TAHAP 03</span>
+          <h3 class="text-sm font-black text-slate-900" data-edit="true">Eksekusi &amp; Pengawasan</h3>
+          <p class="text-slate-600 leading-relaxed" data-edit="true">Pengerjaan oleh tim divisi terkait sesuai standar keselamatan kerja, spesifikasi material, dan jadwal.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+          <span class="text-[11px] font-black text-amber-700">TAHAP 04</span>
+          <h3 class="text-sm font-black text-slate-900" data-edit="true">Uji Layak &amp; Serah Terima</h3>
+          <p class="text-slate-600 leading-relaxed" data-edit="true">Pengujian fungsi/beban/kualitas, serah terima via Surat Jalan &amp; berita acara, serta penerbitan invoice/faktur.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KEUNGGULAN (+ TAMBAH MANUAL) -->
+    <section id="keunggulan" class="p-6 sm:p-8 border-b border-slate-200 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-lg sm:text-xl font-black text-slate-900" data-edit="true">Keunggulan Kami</h2>
+        <p class="text-xs sm:text-sm text-slate-600" data-edit="true">
+          Nilai tambah bagi perusahaan mitra dalam efisiensi pengadaan dan keandalan operasional.
+        </p>
+      </div>
+
+      <div id="advantagesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="rounded-2xl border border-slate-200 p-5 space-y-1.5">
+          <h3 class="text-sm font-black text-slate-900" data-edit="true">Satu Pintu Administrasi</h3>
+          <p class="text-slate-600 leading-relaxed" data-edit="true">Memudahkan bagian purchasing &amp; finance klien dengan alur PO, Surat Jalan, Invoice, dan dokumen pajak yang tertib.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-5 space-y-1.5">
+          <h3 class="text-sm font-black text-slate-900" data-edit="true">5 Divisi Spesialis</h3>
+          <p class="text-slate-600 leading-relaxed" data-edit="true">Setiap bidang kerja ditangani terpisah sehingga lebih fokus pada keahlian masing-masing bagian di perusahaan klien.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-5 space-y-1.5">
+          <h3 class="text-sm font-black text-slate-900" data-edit="true">Armada &amp; Dukungan Lapangan</h3>
+          <p class="text-slate-600 leading-relaxed" data-edit="true">Siap melakukan pengambilan/pengiriman unit maupun material serta kunjungan teknis ke lokasi pelanggan.</p>
+        </div>
+      </div>
+
+      <!-- Form Manual Tambah Keunggulan -->
+      <form onsubmit="addManualAdvantage(event)" class="admin-only-control no-print rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+        <div>
+          <label for="manualAdvTitle" class="block text-[11px] font-bold mb-1">Judul Keunggulan</label>
+          <input id="manualAdvTitle" type="text" required placeholder="Contoh: Garansi Pekerjaan Terukur" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label for="manualAdvDesc" class="block text-[11px] font-bold mb-1">Deskripsi Singkat</label>
+          <input id="manualAdvDesc" type="text" required placeholder="Penjelasan singkat keunggulan" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+        </div>
+        <button type="submit" class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white py-2 px-4 text-xs font-extrabold cursor-pointer">
+          + Tambah Keunggulan
+        </button>
+      </form>
+    </section>
+
+    <!-- 5. MITRA INDUSTRI (+ TAMBAH MANUAL) -->
+    <section id="mitra-industri" class="p-6 sm:p-8 border-b border-slate-200 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-lg sm:text-xl font-black text-slate-900" data-edit="true">Mitra Industri &amp; Portofolio Pekerjaan</h2>
+        <p class="text-xs sm:text-sm text-slate-600" data-edit="true">
+          Daftar referensi pekerjaan dan mitra klien per divisi. Anda dapat mengedit sel tabel langsung atau menambah baris baru secara manual.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500">
+              <th class="py-2.5 px-3">No</th>
+              <th class="py-2.5 px-3">Gambar</th>
+              <th class="py-2.5 px-3">Nama Perusahaan / Instansi</th>
+              <th class="py-2.5 px-3">Divisi</th>
+              <th class="py-2.5 px-3">Lingkup Pekerjaan</th>
+              <th class="py-2.5 px-3">Tahun</th>
+            </tr>
+          </thead>
+          <tbody id="partnersTableBody" class="divide-y divide-slate-100 text-slate-800">
+            <tr>
+              <td class="py-2.5 px-3">1</td>
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-1.5">
+                  <img id="partnerImg-1" src="https://placehold.co/80x50/1e293b/fbbf24?text=PT+KBS" onerror="this.onerror=null;this.src='https://placehold.co/80x50/1e293b/fbbf24?text=Mitra';" alt="PT Karya Baja Sentosa" class="w-16 h-10 object-cover rounded-lg border border-slate-200 shrink-0" />
+                  <label class="admin-only-control no-print px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] font-bold cursor-pointer">
+                    Foto
+                    <input type="file" accept="image/*" onchange="handleImageUpload(event, 'partnerImg-1', null, null)" class="hidden" />
+                  </label>
+                </div>
+              </td>
+              <td class="py-2.5 px-3 font-semibold">PT Karya Baja Sentosa</td>
+              <td class="py-2.5 px-3">Mustofa Jaya Teknik</td>
+              <td class="py-2.5 px-3">Rewinding &amp; Overhaul Elektromotor 75 kW</td>
+              <td class="py-2.5 px-3">2026</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3">2</td>
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-1.5">
+                  <img id="partnerImg-2" src="https://placehold.co/80x50/0f172a/38bdf8?text=CV+AMS" onerror="this.onerror=null;this.src='https://placehold.co/80x50/0f172a/38bdf8?text=Mitra';" alt="CV Agro Makmur Sejahtera" class="w-16 h-10 object-cover rounded-lg border border-slate-200 shrink-0" />
+                  <label class="admin-only-control no-print px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] font-bold cursor-pointer">
+                    Foto
+                    <input type="file" accept="image/*" onchange="handleImageUpload(event, 'partnerImg-2', null, null)" class="hidden" />
+                  </label>
+                </div>
+              </td>
+              <td class="py-2.5 px-3 font-semibold">CV Agro Makmur Sejahtera</td>
+              <td class="py-2.5 px-3">Mustofa Jaya Teknik</td>
+              <td class="py-2.5 px-3">Servis &amp; Uji Beban Generator 100 kVA</td>
+              <td class="py-2.5 px-3">2026</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3">3</td>
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-1.5">
+                  <img id="partnerImg-3" src="https://placehold.co/80x50/172554/93c5fd?text=Kimia" onerror="this.onerror=null;this.src='https://placehold.co/80x50/172554/93c5fd?text=Mitra';" alt="Mitra Kimia" class="w-16 h-10 object-cover rounded-lg border border-slate-200 shrink-0" />
+                  <label class="admin-only-control no-print px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] font-bold cursor-pointer">
+                    Foto
+                    <input type="file" accept="image/*" onchange="handleImageUpload(event, 'partnerImg-3', null, null)" class="hidden" />
+                  </label>
+                </div>
+              </td>
+              <td class="py-2.5 px-3 font-semibold">[Isi Nama Mitra / Klien]</td>
+              <td class="py-2.5 px-3">Mustofa Kimia Jaya</td>
+              <td class="py-2.5 px-3">Pengadaan Bahan Kimia Water Treatment / Industri</td>
+              <td class="py-2.5 px-3">2026</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3">4</td>
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-1.5">
+                  <img id="partnerImg-4" src="https://placehold.co/80x50/1e293b/fcd34d?text=IT+Net" onerror="this.onerror=null;this.src='https://placehold.co/80x50/1e293b/fcd34d?text=Mitra';" alt="Mitra IT" class="w-16 h-10 object-cover rounded-lg border border-slate-200 shrink-0" />
+                  <label class="admin-only-control no-print px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] font-bold cursor-pointer">
+                    Foto
+                    <input type="file" accept="image/*" onchange="handleImageUpload(event, 'partnerImg-4', null, null)" class="hidden" />
+                  </label>
+                </div>
+              </td>
+              <td class="py-2.5 px-3 font-semibold">[Isi Nama Mitra / Klien]</td>
+              <td class="py-2.5 px-3">Mustofa Technology</td>
+              <td class="py-2.5 px-3">Instalasi Jaringan LAN, CCTV &amp; Setup Laptop Kantor</td>
+              <td class="py-2.5 px-3">2026</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3">5</td>
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-1.5">
+                  <img id="partnerImg-5" src="https://placehold.co/80x50/0f172a/6ee7b7?text=Sipil" onerror="this.onerror=null;this.src='https://placehold.co/80x50/0f172a/6ee7b7?text=Mitra';" alt="Mitra Bangunan" class="w-16 h-10 object-cover rounded-lg border border-slate-200 shrink-0" />
+                  <label class="admin-only-control no-print px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] font-bold cursor-pointer">
+                    Foto
+                    <input type="file" accept="image/*" onchange="handleImageUpload(event, 'partnerImg-5', null, null)" class="hidden" />
+                  </label>
+                </div>
+              </td>
+              <td class="py-2.5 px-3 font-semibold">[Isi Nama Mitra / Klien]</td>
+              <td class="py-2.5 px-3">Mustofa Bangun Jaya</td>
+              <td class="py-2.5 px-3">Renovasi Gudang / Gedung Sekolah / Pondasi</td>
+              <td class="py-2.5 px-3">2026</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3">6</td>
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-1.5">
+                  <img id="partnerImg-6" src="https://placehold.co/80x50/1e293b/e2e8f0?text=Elektro" onerror="this.onerror=null;this.src='https://placehold.co/80x50/1e293b/e2e8f0?text=Mitra';" alt="Mitra Elektro" class="w-16 h-10 object-cover rounded-lg border border-slate-200 shrink-0" />
+                  <label class="admin-only-control no-print px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] font-bold cursor-pointer">
+                    Foto
+                    <input type="file" accept="image/*" onchange="handleImageUpload(event, 'partnerImg-6', null, null)" class="hidden" />
+                  </label>
+                </div>
+              </td>
+              <td class="py-2.5 px-3 font-semibold">[Isi Nama Mitra / Klien]</td>
+              <td class="py-2.5 px-3">Mustofa Elektro</td>
+              <td class="py-2.5 px-3">Maintenance AC Kantor &amp; Perbaikan Elektronik</td>
+              <td class="py-2.5 px-3">2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Form Manual Tambah Mitra Industri -->
+      <form onsubmit="addManualPartner(event)" class="admin-only-control no-print rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 grid grid-cols-1 md:grid-cols-6 gap-3 items-end">
+        <div>
+          <label for="manualPartnerName" class="block text-[11px] font-bold mb-1">Nama Perusahaan / Klien</label>
+          <input id="manualPartnerName" type="text" required placeholder="PT / CV / Instansi" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label for="manualPartnerDiv" class="block text-[11px] font-bold mb-1">Divisi</label>
+          <input id="manualPartnerDiv" type="text" required placeholder="Mustofa Technology" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label for="manualPartnerScope" class="block text-[11px] font-bold mb-1">Lingkup Pekerjaan</label>
+          <input id="manualPartnerScope" type="text" required placeholder="Instalasi CCTV & Jaringan" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold mb-1">Upload Foto / Logo</label>
+          <label class="w-full flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-100 px-3 py-2 text-[11px] font-bold cursor-pointer truncate">
+            <span id="manualPartnerFileLabel">Pilih File Foto</span>
+            <input id="manualPartnerFile" type="file" accept="image/*" onchange="handleNewPartnerFile(event)" class="hidden" />
+          </label>
+        </div>
+        <div>
+          <label for="manualPartnerImg" class="block text-[11px] font-bold mb-1">Atau URL Gambar</label>
+          <input id="manualPartnerImg" type="text" placeholder="https://..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+        </div>
+        <button type="submit" class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white py-2 px-4 text-xs font-extrabold cursor-pointer">
+          + Tambah Mitra
+        </button>
+      </form>
+    </section>
+
+    <!-- 6. KONTAK -->
+    <section id="kontak" class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-6 text-xs sm:text-sm items-end">
+      <div class="lg:col-span-2 space-y-2">
+        <h2 class="text-lg sm:text-xl font-black text-slate-900" data-edit="true">Kontak &amp; Informasi Resmi</h2>
+        <p class="text-slate-700" data-edit="true">
+          <strong>Alamat Workshop &amp; Kantor:</strong> Jl. Industri Teknik No. 88, Mojokerto, Jawa Timur
+        </p>
+        <p class="text-slate-700" data-edit="true">
+          <strong>Telepon / WhatsApp:</strong> [Isi Nomor HP/WA Resmi] • <strong>Email:</strong> [Isi Email Resmi]
+        </p>
+        <p class="text-xs text-slate-500" data-edit="true">
+          Silakan hubungi kami untuk permintaan penawaran harga (RFQ), survei lokasi, maupun pendaftaran vendor perusahaan Anda.
+        </p>
+      </div>
+
+      <div class="text-left lg:text-right space-y-1">
+        <p class="text-xs font-bold text-slate-600" data-edit="true">Hormat Kami,</p>
+        <div class="h-12"></div>
+        <p class="text-sm font-black text-slate-900 underline" data-edit="true">Mustofa Hadi</p>
+        <p class="text-xs text-slate-500" data-edit="true">Direktur — CV. Mustofa Jaya Teknik</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var ADMIN_PASSCODE = "mustofa2026";
+      var APPS_SCRIPT_STORAGE_KEY = "mg_company_profile_apps_script_url_v1";
+      var GITHUB_CONFIG_STORAGE_KEY = "mg_company_profile_github_cfg_v1";
+      var LOGO_DATA_STORAGE_KEY = "mg_company_profile_logo_v1";
+      var PROFILE_HTML_STORAGE_KEY = "mg_company_profile_sheet_html_v1";
+      var DEFAULT_LOGO_FALLBACK = "https://placehold.co/96x96/f59e0b/0f172a?text=MG";
+
+      var isAdminAuthenticated = false;
+      var isEditEnabled = false;
+      var pendingNewPartnerImageDataUrl = "";
+      var secretTapCount = 0;
+      var secretTapTimer = null;
+
+      // Menampilkan pesan status di area admin
+      function showStatusMessage(text, isError) {
+        var statusEl = document.getElementById("aboutImgStatus");
+        if (!statusEl) return;
+        statusEl.textContent = text;
+        statusEl.className = isError
+          ? "admin-only-control no-print text-[11px] font-semibold text-rose-700"
+          : "admin-only-control no-print text-[11px] font-semibold text-emerald-700";
+      }
+
+      // Mengambil konfigurasi repository GitHub dari localStorage
+      function getDirectGitHubConfig() {
+        try {
+          var raw = localStorage.getItem(GITHUB_CONFIG_STORAGE_KEY);
+          var parsed = raw ? JSON.parse(raw) : {};
+          return {
+            preferDirect: parsed.preferDirect !== false,
+            owner: String(parsed.owner || "cvmustofaj-collab").trim(),
+            repo: String(parsed.repo || "Company-Profile-mustofa-Group").trim(),
+            branch: String(parsed.branch || "main").trim() || "main",
+            token: String(parsed.token || "").trim()
+          };
+        } catch (err) {
+          return {
+            preferDirect: true,
+            owner: "cvmustofaj-collab",
+            repo: "Company-Profile-mustofa-Group",
+            branch: "main",
+            token: ""
+          };
+        }
+      }
+
+      // Mengisi form konfigurasi GitHub di mode admin
+      function hydrateDirectGitHubInputs() {
+        var cfg = getDirectGitHubConfig();
+        var preferEl = document.getElementById("preferDirectGitHubToggle");
+        var ownerEl = document.getElementById("ghOwnerInput");
+        var repoEl = document.getElementById("ghRepoInput");
+        var branchEl = document.getElementById("ghBranchInput");
+        var tokenEl = document.getElementById("ghTokenInput");
+
+        if (preferEl) preferEl.checked = cfg.preferDirect;
+        if (ownerEl) ownerEl.value = cfg.owner;
+        if (repoEl) repoEl.value = cfg.repo;
+        if (branchEl) branchEl.value = cfg.branch;
+        if (tokenEl) tokenEl.value = cfg.token;
+      }
+
+      // Menyimpan konfigurasi repository GitHub ke localStorage
+      function saveDirectGitHubConfig() {
+        if (!isAdminAuthenticated) return;
+        var preferEl = document.getElementById("preferDirectGitHubToggle");
+        var ownerEl = document.getElementById("ghOwnerInput");
+        var repoEl = document.getElementById("ghRepoInput");
+        var branchEl = document.getElementById("ghBranchInput");
+        var tokenEl = document.getElementById("ghTokenInput");
+
+        var cfg = {
+          preferDirect: preferEl ? Boolean(preferEl.checked) : true,
+          owner: ownerEl ? String(ownerEl.value || "").trim() : "cvmustofaj-collab",
+          repo: repoEl ? String(repoEl.value || "").trim() : "Company-Profile-mustofa-Group",
+          branch: (branchEl ? String(branchEl.value || "").trim() : "main") || "main",
+          token: tokenEl ? String(tokenEl.value || "").trim() : ""
+        };
+
+        try {
+          localStorage.setItem(GITHUB_CONFIG_STORAGE_KEY, JSON.stringify(cfg));
+        } catch (err) {
+          // Abaikan error penyimpanan
+        }
+
+        showStatusMessage(
+          cfg.token
+            ? "Konfigurasi GitHub (" + cfg.owner + "/" + cfg.repo + ") tersimpan."
+            : "Nama repo GitHub tersimpan (isi Token untuk upload/simpan langsung ke GitHub).",
+          false
+        );
+      }
+
+      // Mengambil URL Google Apps Script Web App yang tersimpan
+      function getAppsScriptUrl() {
+        try {
+          return String(localStorage.getItem(APPS_SCRIPT_STORAGE_KEY) || "").trim();
+        } catch (err) {
+          return "";
+        }
+      }
+
+      // Mengisi input Apps Script URL
+      function hydrateAppsScriptUrlInput() {
+        var input = document.getElementById("appsScriptWebAppUrl");
+        if (input) {
+          input.value = getAppsScriptUrl();
+        }
+      }
+
+      // Menyimpan URL Google Apps Script Web App
+      function saveAppsScriptUrl() {
+        if (!isAdminAuthenticated) return;
+        var input = document.getElementById("appsScriptWebAppUrl");
+        if (!input) return;
+
+        var urlVal = String(input.value || "").trim();
+        try {
+          if (urlVal) {
+            localStorage.setItem(APPS_SCRIPT_STORAGE_KEY, urlVal);
+          } else {
+            localStorage.removeItem(APPS_SCRIPT_STORAGE_KEY);
+          }
+        } catch (err) {
+          // Abaikan error penyimpanan
+        }
+
+        showStatusMessage(
+          urlVal
+            ? "URL Google Apps Script tersimpan."
+            : "URL Google Apps Script dikosongkan.",
+          false
+        );
+      }
+
+      // Mengonversi string UTF-8 ke Base64 dengan aman untuk GitHub Contents API
+      function utf8ToBase64(str) {
+        return btoa(unescape(encodeURIComponent(String(str || ""))));
+      }
+
+      // Mengonversi Base64 dari GitHub Contents API kembali ke string UTF-8
+      function base64ToUtf8(b64) {
+        return decodeURIComponent(escape(atob(String(b64 || "").replace(/\s+/g, ""))));
+      }
+
+      // Mengunggah atau memperbarui berkas di GitHub melalui REST Contents API
+      function putFileToGitHub(repoPath, base64Content, commitMessage, callback) {
+        var cfg = getDirectGitHubConfig();
+        if (!cfg.owner || !cfg.repo || !cfg.token) {
+          callback({ ok: false, error: "Token/Repo GitHub belum diisi" });
+          return;
+        }
+
+        var apiUrl =
+          "https://api.github.com/repos/" +
+          encodeURIComponent(cfg.owner) +
+          "/" +
+          encodeURIComponent(cfg.repo) +
+          "/contents/" +
+          repoPath.split("/").map(encodeURIComponent).join("/");
+
+        var headers = {
+          "Accept": "application/vnd.github+json",
+          "Authorization": "Bearer " + cfg.token,
+          "Content-Type": "application/json"
+        };
+
+        fetch(apiUrl + "?ref=" + encodeURIComponent(cfg.branch), {
+          method: "GET",
+          headers: headers
+        })
+          .then(function (res) {
+            if (res.status === 200) {
+              return res.json().then(function (existing) {
+                return existing && existing.sha ? existing.sha : null;
+              });
+            }
+            return null;
+          })
+          .catch(function () {
+            return null;
+          })
+          .then(function (existingSha) {
+            var payload = {
+              message: commitMessage || "Update " + repoPath,
+              content: base64Content,
+              branch: cfg.branch
+            };
+            if (existingSha) {
+              payload.sha = existingSha;
+            }
+
+            return fetch(apiUrl, {
+              method: "PUT",
+              headers: headers,
+              body: JSON.stringify(payload)
+            });
+          })
+          .then(function (putRes) {
+            return putRes.json().then(function (data) {
+              if (putRes.ok && data && data.content) {
+                var rawUrl =
+                  "https://raw.githubusercontent.com/" +
+                  cfg.owner +
+                  "/" +
+                  cfg.repo +
+                  "/" +
+                  cfg.branch +
+                  "/" +
+                  repoPath;
+                callback({ ok: true, rawUrl: rawUrl, data: data });
+              } else {
+                callback({
+                  ok: false,
+                  error: (data && data.message) || "HTTP " + putRes.status
+                });
+              }
+            });
+          })
+          .catch(function (err) {
+            callback({
+              ok: false,
+              error: (err && err.message) || "Gagal terhubung ke GitHub API"
+            });
+          });
+      }
+
+      // Mengirim foto ke GitHub (assets/...) atau Google Apps Script
+      function uploadPhotoToRemote(dataUrl, fileName, slotName, callback) {
+        var match = String(dataUrl || "").match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+        if (!match) {
+          callback({ uploaded: false, url: dataUrl, target: "local", error: "Format gambar tidak valid" });
+          return;
+        }
+
+        var mimeType = match[1];
+        var base64Body = match[2];
+        var ext = mimeType.indexOf("png") !== -1 ? "png" : (mimeType.indexOf("svg") !== -1 ? "svg" : "jpg");
+        var cleanSlot = String(slotName || "foto").replace(/[^a-zA-Z0-9_-]/g, "");
+        var cleanFile = String(fileName || ("gambar." + ext)).replace(/[^a-zA-Z0-9._-]/g, "_");
+        var ghCfg = getDirectGitHubConfig();
+
+        if (ghCfg.preferDirect && ghCfg.owner && ghCfg.repo && ghCfg.token) {
+          var repoPath = "assets/" + cleanSlot + "-" + Date.now() + "-" + cleanFile;
+          putFileToGitHub(repoPath, base64Body, "Upload foto " + cleanSlot, function (ghRes) {
+            if (ghRes && ghRes.ok && ghRes.rawUrl) {
+              callback({ uploaded: true, url: ghRes.rawUrl, target: "github", error: "" });
+            } else if (getAppsScriptUrl()) {
+              uploadPhotoToAppsScript(dataUrl, cleanFile, cleanSlot, callback);
+            } else {
+              callback({
+                uploaded: false,
+                url: dataUrl,
+                target: "local",
+                error: (ghRes && ghRes.error) || "Gagal upload ke GitHub"
+              });
+            }
+          });
+          return;
+        }
+
+        if (getAppsScriptUrl()) {
+          uploadPhotoToAppsScript(dataUrl, cleanFile, cleanSlot, callback);
+          return;
+        }
+
+        callback({ uploaded: false, url: dataUrl, target: "local", error: "" });
+      }
+
+      // Mengirim foto ke Google Apps Script Web App
+      function uploadPhotoToAppsScript(dataUrl, fileName, slotName, callback) {
+        var scriptUrl = getAppsScriptUrl();
+        if (!scriptUrl) {
+          callback({ uploaded: false, url: dataUrl, target: "local", error: "" });
+          return;
+        }
+
+        var match = String(dataUrl || "").match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+        if (!match) {
+          callback({ uploaded: false, url: dataUrl, target: "local", error: "Format gambar tidak valid" });
+          return;
+        }
+
+        fetch(scriptUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            fileName: fileName || "foto.jpg",
+            mimeType: match[1],
+            base64Data: match[2],
+            slot: slotName || "company-profile"
+          })
+        })
+          .then(function (res) {
+            return res.json();
+          })
+          .then(function (data) {
+            if (data && data.success && data.url) {
+              callback({ uploaded: true, url: data.url, target: "apps-script", error: "" });
+            } else {
+              callback({
+                uploaded: false,
+                url: dataUrl,
+                target: "local",
+                error: (data && data.message) || "Respons Apps Script tidak valid"
+              });
+            }
+          })
+          .catch(function (err) {
+            callback({
+              uploaded: false,
+              url: dataUrl,
+              target: "local",
+              error: (err && err.message) || "Gagal terhubung ke Apps Script"
+            });
+          });
+      }
+
+      // Menyimpan snapshot teks & gambar Company Profile ke localStorage, GitHub (data/profile.json), atau Apps Script
+      function saveProfileToServer(silent) {
+        var sheet = document.getElementById("profileSheet");
+        var logoImg = document.getElementById("brandLogoImg");
+        if (!sheet) return;
+
+        // Simpan ke localStorage browser agar tidak hilang saat refresh
+        try {
+          if (sheet.innerHTML.length < 2200000) {
+            localStorage.setItem(PROFILE_HTML_STORAGE_KEY, sheet.innerHTML);
+          }
+        } catch (err) {
+          // Abaikan jika kuota localStorage penuh
+        }
+
+        var payloadObj = {
+          updatedAt: new Date().toISOString(),
+          brandLogoSrc: logoImg ? logoImg.src : DEFAULT_LOGO_FALLBACK,
+          sheetHtml: sheet.innerHTML
+        };
+
+        var ghCfg = getDirectGitHubConfig();
+        if (ghCfg.preferDirect && ghCfg.owner && ghCfg.repo && ghCfg.token) {
+          if (!silent) {
+            showStatusMessage("Menyimpan perubahan ke GitHub (data/profile.json)...", false);
+          }
+          var jsonB64 = utf8ToBase64(JSON.stringify(payloadObj, null, 2));
+          putFileToGitHub("data/profile.json", jsonB64, "Update Company Profile Mustofa Group", function (res) {
+            if (res && res.ok) {
+              if (!silent) {
+                showStatusMessage("Company Profile berhasil disimpan ke GitHub (data/profile.json).", false);
+              }
+            } else if (!silent) {
+              showStatusMessage(
+                "Tersimpan lokal di browser. Gagal sinkron GitHub: " + ((res && res.error) || "Error"),
+                true
+              );
+            }
+          });
+          return;
+        }
+
+        if (!silent) {
+          showStatusMessage("Perubahan Company Profile tersimpan lokal di browser.", false);
+        }
+      }
+
+      // Memuat snapshot Company Profile dari GitHub (data/profile.json) atau localStorage saat halaman dibuka
+      function hydrateSavedProfileSnapshot() {
+        var sheet = document.getElementById("profileSheet");
+        var logoImg = document.getElementById("brandLogoImg");
+        if (!sheet) return;
+
+        // 1. Muat cadangan lokal terlebih dahulu
+        try {
+          var localHtml = localStorage.getItem(PROFILE_HTML_STORAGE_KEY);
+          if (localHtml) {
+            sheet.innerHTML = localHtml;
+          }
+        } catch (err) {
+          // Abaikan error storage
+        }
+
+        // 2. Cek data/profile.json dari repository GitHub publik/raw agar pengunjung juga melihat versi terbaru
+        var ghCfg = getDirectGitHubConfig();
+        if (ghCfg.owner && ghCfg.repo) {
+          var rawJsonUrl =
+            "https://raw.githubusercontent.com/" +
+            encodeURIComponent(ghCfg.owner) +
+            "/" +
+            encodeURIComponent(ghCfg.repo) +
+            "/" +
+            encodeURIComponent(ghCfg.branch || "main") +
+            "/data/profile.json?t=" +
+            Date.now();
+
+          fetch(rawJsonUrl)
+            .then(function (res) {
+              return res.ok ? res.json() : null;
+            })
+            .then(function (remoteData) {
+              if (remoteData && remoteData.sheetHtml) {
+                sheet.innerHTML = remoteData.sheetHtml;
+                if (remoteData.brandLogoSrc && logoImg) {
+                  logoImg.src = remoteData.brandLogoSrc;
+                  setCustomLogoFrameState(remoteData.brandLogoSrc !== DEFAULT_LOGO_FALLBACK);
+                }
+                hydrateDirectGitHubInputs();
+                hydrateAppsScriptUrlInput();
+                syncPortalMode();
+              }
+            })
+            .catch(function () {
+              // Tetap gunakan tampilan lokal / bawaan jika data/profile.json belum ada
+            });
+        }
+      }
+
+      // Menandai frame logo apakah menggunakan gambar kustom
+      function setCustomLogoFrameState(isCustom) {
+        var logoFrame = document.getElementById("secretAdminTrigger");
+        if (!logoFrame) return;
+        if (isCustom) {
+          logoFrame.classList.add("has-custom-logo");
+        } else {
+          logoFrame.classList.remove("has-custom-logo");
+        }
+      }
+
+      // Menyimpan logo perusahaan ke localStorage
+      function persistBrandLogo(logoSrc) {
+        try {
+          if (!logoSrc) {
+            localStorage.removeItem(LOGO_DATA_STORAGE_KEY);
+            return;
+          }
+          if (logoSrc.length < 1800000) {
+            localStorage.setItem(LOGO_DATA_STORAGE_KEY, logoSrc);
+          }
+        } catch (err) {
+          // Abaikan error kuota
+        }
+      }
+
+      // Memuat kembali logo perusahaan tersimpan
+      function hydrateSavedBrandLogo() {
+        var logoEl = document.getElementById("brandLogoImg");
+        var urlInput = document.getElementById("brandLogoUrlInput");
+        if (!logoEl) return;
+        try {
+          var savedLogo = localStorage.getItem(LOGO_DATA_STORAGE_KEY);
+          if (savedLogo) {
+            logoEl.src = savedLogo;
+            setCustomLogoFrameState(true);
+            if (urlInput && !/^data:/i.test(savedLogo)) {
+              urlInput.value = savedLogo;
+            }
+          }
+        } catch (err) {
+          // Abaikan error storage
+        }
+      }
+
+      // Membaca file gambar mentah menjadi Data URL
+      function readFileAsDataUrlFallback(file, callback) {
+        try {
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            callback(ev && ev.target && ev.target.result ? String(ev.target.result) : "");
+          };
+          reader.onerror = function () {
+            callback("");
+          };
+          reader.readAsDataURL(file);
+        } catch (err) {
+          callback("");
+        }
+      }
+
+      // Mengompres gambar agar ringan saat ditampilkan & diunggah
+      function compressImageFile(file, maxDimension, quality, callback) {
+        var isVectorOrIcon =
+          /image\/(svg\+xml|x-icon|vnd\.microsoft\.icon)/i.test(file.type || "") ||
+          /\.(svg|ico)$/i.test(file.name || "");
+        if (isVectorOrIcon) {
+          readFileAsDataUrlFallback(file, callback);
+          return;
+        }
+
+        readFileAsDataUrlFallback(file, function (rawDataUrl) {
+          if (!rawDataUrl) {
+            callback("");
+            return;
+          }
+
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var width = img.naturalWidth || img.width || 1;
+              var height = img.naturalHeight || img.height || 1;
+              var limit = maxDimension || 960;
+              if (width > limit || height > limit) {
+                if (width >= height) {
+                  height = Math.round((height * limit) / width);
+                  width = limit;
+                } else {
+                  width = Math.round((width * limit) / height);
+                  height = limit;
+                }
+              }
+
+              var canvas = document.createElement("canvas");
+              canvas.width = Math.max(1, width);
+              canvas.height = Math.max(1, height);
+              var ctx = canvas.getContext("2d");
+              if (!ctx) {
+                callback(rawDataUrl);
+                return;
+              }
+
+              var isTransparentFormat = /image\/(png|webp|gif)/i.test(file.type || "");
+              if (!isTransparentFormat) {
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+              }
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+              var outputMime = isTransparentFormat ? "image/png" : "image/jpeg";
+              var compressed = canvas.toDataURL(outputMime, quality || 0.85);
+              callback(compressed || rawDataUrl);
+            } catch (err) {
+              callback(rawDataUrl);
+            }
+          };
+          img.onerror = function () {
+            callback(rawDataUrl);
+          };
+          img.src = rawDataUrl;
+        });
+      }
+
+      // Menangani unggahan foto logo perusahaan
+      function handleLogoFileUpload(event) {
+        var inputEl = event && event.target ? event.target : document.getElementById("brandLogoFileInput");
+        var file = inputEl && inputEl.files ? inputEl.files[0] : null;
+        if (!file) return;
+
+        if (!isAdminAuthenticated) {
+          if (inputEl) inputEl.value = "";
+          openAdminLoginModal();
+          return;
+        }
+
+        var logoEl = document.getElementById("brandLogoImg");
+        var urlInput = document.getElementById("brandLogoUrlInput");
+        if (!logoEl) return;
+
+        showStatusMessage("Memproses logo '" + file.name + "'...", false);
+
+        compressImageFile(file, 320, 0.88, function (dataUrl) {
+          if (!dataUrl) {
+            showStatusMessage("File logo tidak dapat dibaca. Pilih file gambar lain.", true);
+            if (inputEl) inputEl.value = "";
+            return;
+          }
+
+          logoEl.onerror = function () {
+            this.onerror = null;
+            this.src = DEFAULT_LOGO_FALLBACK;
+            setCustomLogoFrameState(false);
+            showStatusMessage("Format gambar logo tidak didukung browser ini.", true);
+          };
+
+          logoEl.src = dataUrl;
+          setCustomLogoFrameState(true);
+          persistBrandLogo(dataUrl);
+          if (urlInput) {
+            urlInput.value = "[Logo terunggah: " + file.name + "]";
+          }
+          showStatusMessage("Logo '" + file.name + "' berhasil dipasang.", false);
+
+          uploadPhotoToRemote(dataUrl, file.name, "logo-perusahaan", function (result) {
+            if (result && result.uploaded && result.url) {
+              logoEl.src = result.url;
+              persistBrandLogo(result.url);
+              if (urlInput) urlInput.value = result.url;
+              showStatusMessage("Logo '" + file.name + "' tersimpan ke " + result.target.toUpperCase() + ".", false);
+            }
+            saveProfileToServer(true);
+          });
+
+          if (inputEl) inputEl.value = "";
+        });
+      }
+
+      // Memperbarui logo berdasarkan URL input
+      function updateLogoFromUrl() {
+        if (!isAdminAuthenticated) return;
+        var logoEl = document.getElementById("brandLogoImg");
+        var inputEl = document.getElementById("brandLogoUrlInput");
+        if (!logoEl || !inputEl) return;
+
+        var urlVal = String(inputEl.value || "").trim();
+        if (!urlVal || /^\[Logo terunggah:/i.test(urlVal)) return;
+
+        logoEl.onerror = function () {
+          this.onerror = null;
+          this.src = DEFAULT_LOGO_FALLBACK;
+          setCustomLogoFrameState(false);
+          showStatusMessage("URL logo gagal dimuat, kembali ke logo awal.", true);
+        };
+
+        logoEl.onload = function () {
+          setCustomLogoFrameState(true);
+          persistBrandLogo(urlVal);
+          showStatusMessage("Foto logo perusahaan berhasil diperbarui.", false);
+        };
+
+        logoEl.src = urlVal;
+      }
+
+      // Menangani unggahan foto untuk slot gambar mana pun (banner, profil, 5 divisi, mitra)
+      function handleImageUpload(event, imgId, urlInputId, statusId) {
+        var inputEl = event && event.target ? event.target : null;
+        var file = inputEl && inputEl.files ? inputEl.files[0] : null;
+        if (!file) return;
+
+        if (!isAdminAuthenticated) {
+          if (inputEl) inputEl.value = "";
+          openAdminLoginModal();
+          return;
+        }
+
+        var imgEl = document.getElementById(imgId);
+        var urlInputEl = urlInputId ? document.getElementById(urlInputId) : null;
+        var statusEl = statusId ? document.getElementById(statusId) : document.getElementById("aboutImgStatus");
+        if (!imgEl) return;
+
+        if (statusEl) {
+          statusEl.textContent = "Memproses foto '" + file.name + "'...";
+          statusEl.className = "admin-only-control no-print text-[11px] font-semibold text-amber-500";
+        }
+
+        var maxDim = imgId === "bannerHeroImg" ? 1280 : 960;
+        compressImageFile(file, maxDim, 0.85, function (dataUrl) {
+          if (!dataUrl) {
+            if (statusEl) {
+              statusEl.textContent = "Gagal membaca file foto '" + file.name + "'.";
+              statusEl.className = "admin-only-control no-print text-[11px] font-semibold text-rose-600";
+            }
+            if (inputEl) inputEl.value = "";
+            return;
+          }
+
+          imgEl.src = dataUrl;
+          if (statusEl) {
+            statusEl.textContent = "Foto '" + file.name + "' berhasil dipasang.";
+            statusEl.className = "admin-only-control no-print text-[11px] font-semibold text-emerald-600";
+          }
+
+          uploadPhotoToRemote(dataUrl, file.name, imgId || "company-profile", function (result) {
+            if (result && result.uploaded && result.url) {
+              imgEl.src = result.url;
+              if (urlInputEl) urlInputEl.value = result.url;
+              if (statusEl) {
+                statusEl.textContent = "Foto '" + file.name + "' tersimpan di " + result.target.toUpperCase() + ".";
+                statusEl.className = "admin-only-control no-print text-[11px] font-semibold text-emerald-600";
+              }
+            }
+            saveProfileToServer(true);
+          });
+
+          if (inputEl) inputEl.value = "";
+        });
+      }
+
+      // Memperbarui gambar banner sampul dari input URL
+      function updateBannerImage() {
+        var imgEl = document.getElementById("bannerHeroImg");
+        var inputEl = document.getElementById("bannerImgUrlInput");
+        var statusEl = document.getElementById("bannerImgStatus");
+        if (!imgEl || !inputEl) return;
+
+        var urlVal = String(inputEl.value || "").trim();
+        if (!urlVal) {
+          if (statusEl) {
+            statusEl.textContent = "Masukkan URL gambar banner terlebih dahulu.";
+            statusEl.className = "admin-only-control no-print text-[11px] font-semibold text-rose-400";
+          }
+          return;
+        }
+
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = "https://placehold.co/1200x400/0f172a/f59e0b?text=Banner+Gagal+Dimuat";
+          if (statusEl) {
+            statusEl.textContent = "Link banner gagal dimuat, ditampilkan gambar cadangan.";
+            statusEl.className = "admin-only-control no-print text-[11px] font-semibold text-amber-300";
+          }
+        };
+
+        imgEl.onload = function () {
+          if (statusEl) {
+            statusEl.textContent = "Banner sampul berhasil diperbarui.";
+            statusEl.className = "admin-only-control no-print text-[11px] font-semibold text-emerald-400";
+          }
+        };
+
+        imgEl.src = urlVal;
+      }
+
+      // Memperbarui gambar profil Tentang Kami dari input URL
+      function updateAboutImage() {
+        var imgEl = document.getElementById("aboutHeroImg");
+        var inputEl = document.getElementById("aboutImgUrlInput");
+        if (!imgEl || !inputEl) return;
+
+        var urlVal = String(inputEl.value || "").trim();
+        if (!urlVal) {
+          showStatusMessage("Masukkan URL gambar terlebih dahulu.", true);
+          return;
+        }
+
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = "https://placehold.co/960x420/0f172a/f59e0b?text=Gambar+Gagal+Dimuat";
+          showStatusMessage("Link gambar gagal dimuat, ditampilkan gambar cadangan.", true);
+        };
+
+        imgEl.onload = function () {
+          showStatusMessage("Gambar profil berhasil diperbarui.", false);
+        };
+
+        imgEl.src = urlVal;
+      }
+
+      // Menangani pemilihan file foto pada form tambah mitra baru
+      function handleNewPartnerFile(event) {
+        var inputEl = event && event.target ? event.target : document.getElementById("manualPartnerFile");
+        var labelEl = document.getElementById("manualPartnerFileLabel");
+        var file = inputEl && inputEl.files ? inputEl.files[0] : null;
+        if (!file) {
+          pendingNewPartnerImageDataUrl = "";
+          if (labelEl) labelEl.textContent = "Pilih File Foto";
+          return;
+        }
+
+        if (!isAdminAuthenticated) {
+          if (inputEl) inputEl.value = "";
+          openAdminLoginModal();
+          return;
+        }
+
+        compressImageFile(file, 480, 0.85, function (dataUrl) {
+          if (dataUrl) {
+            pendingNewPartnerImageDataUrl = dataUrl;
+            if (labelEl) labelEl.textContent = file.name;
+          } else {
+            pendingNewPartnerImageDataUrl = "";
+            if (labelEl) labelEl.textContent = "Pilih File Foto";
+          }
+        });
+      }
+
+      // Membersihkan karakter khusus HTML
+      function escapeText(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Mengatur status contentEditable pada elemen teks
+      function applyEditableState() {
+        var sheet = document.getElementById("profileSheet");
+        var badge = document.getElementById("editStatusBadge");
+        if (!sheet) return;
+
+        var canEditNow = isAdminAuthenticated && isEditEnabled;
+        if (canEditNow) {
+          sheet.classList.add("edit-enabled");
+        } else {
+          sheet.classList.remove("edit-enabled");
+        }
+
+        var targets = sheet.querySelectorAll("[data-edit='true'], li, td, th");
+        for (var i = 0; i < targets.length; i++) {
+          targets[i].contentEditable = canEditNow ? "true" : "false";
+        }
+
+        if (badge) {
+          badge.textContent = canEditNow ? "Mode Edit: Aktif" : "Portal Admin: Siap";
+          badge.className = canEditNow
+            ? "admin-only-control px-3 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700 text-[11px] font-bold"
+            : "admin-only-control px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-bold";
+        }
+      }
+
+      // Menyinkronkan tampilan Portal Pengunjung vs Portal Admin
+      function syncPortalMode() {
+        var modeLabel = document.getElementById("portalModeLabel");
+        if (isAdminAuthenticated) {
+          document.body.classList.add("admin-unlocked");
+          if (modeLabel) {
+            modeLabel.textContent = "Portal Admin Aktif — CV. Mustofa Jaya Teknik (5 Divisi)";
+          }
+        } else {
+          document.body.classList.remove("admin-unlocked");
+          if (modeLabel) {
+            modeLabel.textContent = "Portal Pengunjung — CV. Mustofa Jaya Teknik (5 Divisi)";
+          }
+        }
+        applyEditableState();
+      }
+
+      // Membuka modal login admin
+      function openAdminLoginModal() {
+        var modal = document.getElementById("adminLoginModal");
+        var passInput = document.getElementById("adminSecretPasswordInput");
+        var feedback = document.getElementById("adminLoginFeedback");
+        if (feedback) {
+          feedback.textContent = "";
+          feedback.classList.add("hidden");
+        }
+        if (modal) modal.classList.remove("hidden");
+        if (passInput) {
+          passInput.value = "";
+          setTimeout(function () {
+            passInput.focus();
+          }, 30);
+        }
+      }
+
+      // Menutup modal login admin
+      function closeAdminLoginModal() {
+        var modal = document.getElementById("adminLoginModal");
+        var feedback = document.getElementById("adminLoginFeedback");
+        if (modal) modal.classList.add("hidden");
+        if (feedback) {
+          feedback.textContent = "";
+          feedback.classList.add("hidden");
+        }
+      }
+
+      // Ketuk/klik 3 kali pada logo MG untuk membuka form login admin
+      function registerSecretTap() {
+        if (isAdminAuthenticated) return;
+        secretTapCount += 1;
+        if (secretTapTimer) clearTimeout(secretTapTimer);
+        secretTapTimer = setTimeout(function () {
+          secretTapCount = 0;
+        }, 1200);
+
+        if (secretTapCount >= 3) {
+          secretTapCount = 0;
+          if (secretTapTimer) {
+            clearTimeout(secretTapTimer);
+            secretTapTimer = null;
+          }
+          openAdminLoginModal();
+        }
+      }
+
+      // Verifikasi password admin
+      function submitAdminPassword(event) {
+        if (event && event.preventDefault) event.preventDefault();
+        var passInput = document.getElementById("adminSecretPasswordInput");
+        var feedback = document.getElementById("adminLoginFeedback");
+        var entered = passInput ? String(passInput.value || "").trim() : "";
+
+        if (entered === ADMIN_PASSCODE) {
+          isAdminAuthenticated = true;
+          isEditEnabled = true;
+          closeAdminLoginModal();
+          hydrateDirectGitHubInputs();
+          hydrateAppsScriptUrlInput();
+          syncPortalMode();
+          showStatusMessage("Portal Admin berhasil dibuka.", false);
+        } else {
+          if (feedback) {
+            feedback.textContent = "Password admin salah. Silakan coba lagi.";
+            feedback.classList.remove("hidden");
+          }
+          if (passInput) passInput.select();
+        }
+      }
+
+      // Keluar dari mode admin
+      function lockAdminPortal() {
+        isAdminAuthenticated = false;
+        isEditEnabled = false;
+        closeAdminLoginModal();
+        syncPortalMode();
+      }
+
+      // Toggle edit teks
+      function toggleEditMode() {
+        if (!isAdminAuthenticated) return;
+        isEditEnabled = !isEditEnabled;
+        applyEditableState();
+      }
+
+      // Tambah layanan baru secara manual
+      function addManualService(event) {
+        if (!isAdminAuthenticated) return;
+        if (event && event.preventDefault) event.preventDefault();
+        var selectEl = document.getElementById("manualServiceDiv");
+        var inputEl = document.getElementById("manualServiceText");
+        if (!selectEl || !inputEl) return;
+
+        var val = String(inputEl.value || "").trim();
+        if (!val) return;
+
+        var ul = document.getElementById(selectEl.value);
+        if (ul) {
+          var li = document.createElement("li");
+          li.textContent = val;
+          ul.appendChild(li);
+          inputEl.value = "";
+          syncPortalMode();
+        }
+      }
+
+      // Tambah keunggulan baru secara manual
+      function addManualAdvantage(event) {
+        if (!isAdminAuthenticated) return;
+        if (event && event.preventDefault) event.preventDefault();
+        var titleEl = document.getElementById("manualAdvTitle");
+        var descEl = document.getElementById("manualAdvDesc");
+        if (!titleEl || !descEl) return;
+
+        var titleVal = String(titleEl.value || "").trim();
+        var descVal = String(descEl.value || "").trim();
+        if (!titleVal || !descVal) return;
+
+        var grid = document.getElementById("advantagesGrid");
+        if (grid) {
+          var card = document.createElement("div");
+          card.className = "rounded-2xl border border-slate-200 p-5 space-y-1.5";
+          card.innerHTML =
+            "<h3 class=\"text-sm font-black text-slate-900\" data-edit=\"true\">" + escapeText(titleVal) + "</h3>" +
+            "<p class=\"text-slate-600 leading-relaxed\" data-edit=\"true\">" + escapeText(descVal) + "</p>";
+          grid.appendChild(card);
+          titleEl.value = "";
+          descEl.value = "";
+          syncPortalMode();
+        }
+      }
+
+      // Tambah baris mitra industri baru secara manual
+      function addManualPartner(event) {
+        if (!isAdminAuthenticated) return;
+        if (event && event.preventDefault) event.preventDefault();
+        var nameEl = document.getElementById("manualPartnerName");
+        var divEl = document.getElementById("manualPartnerDiv");
+        var scopeEl = document.getElementById("manualPartnerScope");
+        var imgEl = document.getElementById("manualPartnerImg");
+        var fileInputEl = document.getElementById("manualPartnerFile");
+        var fileLabelEl = document.getElementById("manualPartnerFileLabel");
+        if (!nameEl || !divEl || !scopeEl) return;
+
+        var nameVal = String(nameEl.value || "").trim();
+        var divVal = String(divEl.value || "").trim();
+        var scopeVal = String(scopeEl.value || "").trim();
+        var rawImg = imgEl ? String(imgEl.value || "").trim() : "";
+        var safeImgUrl = pendingNewPartnerImageDataUrl
+          ? pendingNewPartnerImageDataUrl
+          : (/^https?:\/\//i.test(rawImg)
+              ? rawImg
+              : "https://placehold.co/80x50/0f172a/fbbf24?text=Mitra");
+
+        if (!nameVal || !divVal || !scopeVal) return;
+
+        var tbody = document.getElementById("partnersTableBody");
+        if (tbody) {
+          var nextNo = tbody.querySelectorAll("tr").length + 1;
+          var newImgId = "partnerImg-custom-" + nextNo + "-" + Date.now();
+          var tr = document.createElement("tr");
+
+          var tdNo = document.createElement("td");
+          tdNo.className = "py-2.5 px-3";
+          tdNo.textContent = String(nextNo);
+
+          var tdImg = document.createElement("td");
+          tdImg.className = "py-2.5 px-3";
+          var imgWrap = document.createElement("div");
+          imgWrap.className = "flex items-center gap-1.5";
+          var img = document.createElement("img");
+          img.id = newImgId;
+          img.src = safeImgUrl;
+          img.alt = nameVal;
+          img.className = "w-16 h-10 object-cover rounded-lg border border-slate-200 shrink-0";
+          img.onerror = function () {
+            this.onerror = null;
+            this.src = "https://placehold.co/80x50/0f172a/fbbf24?text=Mitra";
+          };
+          var reuploadLabel = document.createElement("label");
+          reuploadLabel.className = "admin-only-control no-print px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] font-bold cursor-pointer";
+          reuploadLabel.textContent = "Foto";
+          var reuploadInput = document.createElement("input");
+          reuploadInput.type = "file";
+          reuploadInput.accept = "image/*";
+          reuploadInput.className = "hidden";
+          reuploadInput.addEventListener("change", function (ev) {
+            handleImageUpload(ev, newImgId, null, null);
+          });
+          reuploadLabel.appendChild(reuploadInput);
+          imgWrap.appendChild(img);
+          imgWrap.appendChild(reuploadLabel);
+          tdImg.appendChild(imgWrap);
+
+          var tdName = document.createElement("td");
+          tdName.className = "py-2.5 px-3 font-semibold";
+          tdName.textContent = nameVal;
+
+          var tdDiv = document.createElement("td");
+          tdDiv.className = "py-2.5 px-3";
+          tdDiv.textContent = divVal;
+
+          var tdScope = document.createElement("td");
+          tdScope.className = "py-2.5 px-3";
+          tdScope.textContent = scopeVal;
+
+          var tdYear = document.createElement("td");
+          tdYear.className = "py-2.5 px-3";
+          tdYear.textContent = String(new Date().getFullYear());
+
+          tr.appendChild(tdNo);
+          tr.appendChild(tdImg);
+          tr.appendChild(tdName);
+          tr.appendChild(tdDiv);
+          tr.appendChild(tdScope);
+          tr.appendChild(tdYear);
+          tbody.appendChild(tr);
+
+          nameEl.value = "";
+          divEl.value = "";
+          scopeEl.value = "";
+          if (imgEl) imgEl.value = "";
+          if (fileInputEl) fileInputEl.value = "";
+          if (fileLabelEl) fileLabelEl.textContent = "Pilih File Foto";
+          pendingNewPartnerImageDataUrl = "";
+          syncPortalMode();
+        }
+      }
+
+      var sheetEl = document.getElementById("profileSheet");
+      var initialSheetHtml = sheetEl ? sheetEl.innerHTML : "";
+
+      // Mengembalikan dokumen Company Profile ke kondisi awal
+      function resetProfileText() {
+        if (!isAdminAuthenticated) return;
+        var sheet = document.getElementById("profileSheet");
+        if (sheet && initialSheetHtml) {
+          sheet.innerHTML = initialSheetHtml;
+          pendingNewPartnerImageDataUrl = "";
+          try {
+            localStorage.removeItem(PROFILE_HTML_STORAGE_KEY);
+          } catch (err) {}
+          hydrateDirectGitHubInputs();
+          hydrateAppsScriptUrlInput();
+          syncPortalMode();
+          showStatusMessage("Teks & tata letak dikembalikan ke pengaturan awal.", false);
+        }
+      }
+
+      window.registerSecretTap = registerSecretTap;
+      window.openAdminLoginModal = openAdminLoginModal;
+      window.closeAdminLoginModal = closeAdminLoginModal;
+      window.submitAdminPassword = submitAdminPassword;
+      window.lockAdminPortal = lockAdminPortal;
+      window.toggleEditMode = toggleEditMode;
+      window.resetProfileText = resetProfileText;
+      window.saveProfileToServer = saveProfileToServer;
+      window.saveProfileToAppsScript = saveProfileToServer;
+      window.saveDirectGitHubConfig = saveDirectGitHubConfig;
+      window.saveAppsScriptUrl = saveAppsScriptUrl;
+      window.updateBannerImage = updateBannerImage;
+      window.updateAboutImage = updateAboutImage;
+      window.updateLogoFromUrl = updateLogoFromUrl;
+      window.handleLogoFileUpload = handleLogoFileUpload;
+      window.handleImageUpload = handleImageUpload;
+      window.handleNewPartnerFile = handleNewPartnerFile;
+      window.addManualService = addManualService;
+      window.addManualAdvantage = addManualAdvantage;
+      window.addManualPartner = addManualPartner;
+
+      hydrateSavedProfileSnapshot();
+      hydrateDirectGitHubInputs();
+      hydrateAppsScriptUrlInput();
+      hydrateSavedBrandLogo();
+      syncPortalMode();
+    })();
+  </script>
+</body>
+</html>
